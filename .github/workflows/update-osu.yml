@@ -4,7 +4,7 @@ on:
   # Cron fields: minute hour day-of-month month day-of-week (0 = Sunday). Times are UTC.
   # Odd minutes avoid the top of the hour, where GitHub delays or drops runs.
   schedule:
-    - cron: "17 * * * *" # Every hour at minute 17
+    - cron: "*/15 * * * *" # Every hour at minute 17
   workflow_dispatch:
 
 permissions:
