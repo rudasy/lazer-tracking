@@ -1,11 +1,11 @@
 {
   "lazer": {
-    "query": "map(select(.prerelease | not)) | first | .tag_name",
+    "query": "map(select(.tag_name | endswith(\"-lazer\"))) | first | .tag_name",
     "hash": "sha256-uDmFdTLuzgD3TICGO4f8knu4GDEsbgyJ2XXeD4PomT0=",
     "version": "2026.1223.1-lazer"
   },
   "tachyon": {
-    "query": "map(select(.prerelease)) | first | .tag_name",
+    "query": "map(select(.tag_name | endswith(\"-tachyon\"))) | first | .tag_name",
     "hash": "sha256-Pt6B9dINLUPNqW+CoPsMkKLQs7VqYMFGQy5E+i3ZVng=",
     "version": "2026.1223.0-tachyon"
   }
