@@ -10,12 +10,12 @@ auth=()
 if [ -n "${GITHUB_TOKEN:-}" ]; then
   auth=(-H "Authorization: Bearer $GITHUB_TOKEN")
 fi
-releases="$(curl -fsSL "${auth[@]}" "https://api.github.com/repos/ppy/osu/releases")"
+releases="$(curl -fsSL "${auth[@]}" "https://api.github.com/repos/ppy/osu/releases?per_page=100")"
 
 for stream in $(jq -r 'keys[]' "$info"); do
   query=$(jq -r ".$stream.query" "$info")
   # Sort by creation date in case the GitHub release order is wrong.
-  version=$(jq -r "sort_by(.created_at) | reverse | $query" <<<"$releases")
+  version=$(jq -r "sort_by(.published_at) | reverse | $query" <<<"$releases")
   oldversion=$(jq -r ".$stream.version" "$info")
 
   if [ "$version" = "$oldversion" ]; then
